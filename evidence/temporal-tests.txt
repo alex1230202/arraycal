@@ -1,0 +1,26 @@
+test_beacon_complex_ambiguity (test_core.Core.test_beacon_complex_ambiguity) ... ok
+test_covariance_known_sign_and_estimators (test_core.Core.test_covariance_known_sign_and_estimators) ... ok
+test_geometry_and_complex_calibration_exact (test_core.Core.test_geometry_and_complex_calibration_exact) ... ok
+test_manifold_against_analytical_quadrature (test_core.Core.test_manifold_against_analytical_quadrature) ... ok
+test_phase_wrap_constant_intercept (test_core.Core.test_phase_wrap_constant_intercept) ... ok
+test_reference_and_geometry_validation (test_core.Core.test_reference_and_geometry_validation) ... ok
+test_reproducible_rng_and_distinct_stream (test_core.Core.test_reproducible_rng_and_distinct_stream) ... ok
+test_two_independent_sources (test_core.Core.test_two_independent_sources) ... ok
+test_pairing_covers_all_modes_and_reported_accuracy (test_evidence.Evidence.test_pairing_covers_all_modes_and_reported_accuracy) ... ok
+test_saved_case_uses_only_calibration_iq_and_pilots (test_evidence.Evidence.test_saved_case_uses_only_calibration_iq_and_pilots) ... ok
+test_correct_and_label_error_use_identical_cf32 (test_ingest.Capture.test_correct_and_label_error_use_identical_cf32) ... ok
+test_duplicate_probe_refused (test_ingest.Capture.test_duplicate_probe_refused) ... ok
+test_metadata_consistency_requires_coherence (test_ingest.Capture.test_metadata_consistency_requires_coherence) ... ok
+test_partial_cf32_frame_refused (test_ingest.Capture.test_partial_cf32_frame_refused) ... ok
+test_pilot_timing_error_refused (test_ingest.Capture.test_pilot_timing_error_refused) ... ok
+test_hold_observations_constant_across_18_settings (test_sensitivity.AngleExperiment.test_hold_observations_constant_across_18_settings) ... ok
+test_probe_detects_phase_disagreement (test_sensitivity.AngleExperiment.test_probe_detects_phase_disagreement) ... ok
+test_released_angle_metrics_and_small_replay (test_sensitivity.AngleExperiment.test_released_angle_metrics_and_small_replay) ... ok
+test_end_to_end_relative_vs_common_phase_step (test_temporal_phase.PhaseLock.test_end_to_end_relative_vs_common_phase_step) ... ok
+test_gradual_relative_drift_warns (test_temporal_phase.PhaseLock.test_gradual_relative_drift_warns) ... ok
+test_silent_block_warns_despite_other_clean_blocks (test_temporal_phase.PhaseLock.test_silent_block_warns_despite_other_clean_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.503s
+
+OK

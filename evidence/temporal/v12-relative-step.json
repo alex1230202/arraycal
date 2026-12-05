@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "kind": "synthetic",
+    "description": "seeded narrowband simulation, not an SDR recording"
+  },
+  "synchronization_metadata_self_declared": "synthetic-coherent",
+  "sample_rate_hz": 1000000.0,
+  "carrier_hz": 915000000.0,
+  "channels": [
+    "rx0",
+    "rx1",
+    "rx2",
+    "rx3",
+    "rx4",
+    "rx5",
+    "rx6",
+    "rx7"
+  ],
+  "calibration_angles_deg": [
+    -58.0,
+    0.0,
+    58.0
+  ],
+  "positions_wavelength": [
+    0.0,
+    0.5242586754027515,
+    0.9894589900442177,
+    1.5439142105618842,
+    2.0133136843330455,
+    2.488027094798642,
+    3.0492335571814255,
+    3.5304640582087887
+  ],
+  "independent_probe": {
+    "known_angle_deg": 33.0,
+    "not_used_in_fit": true,
+    "relative_phase_residual_by_nonreference_channel_deg": [
+      0.2791086999350047,
+      -0.05740856504042014,
+      -0.04762847828417053,
+      -0.029028541956696276,
+      0.045899761002679014,
+      0.2627672928539415,
+      -0.28085926018677204
+    ],
+    "phase_rms_deg": 0.18296912315538733,
+    "warning_threshold_deg": 10.0,
+    "warning": false
+  },
+  "records": [
+    {
+      "role": "calibration",
+      "iq_sha256": "ce50d8578d60d214adf721fa2895329bb511f60b9ec1d8c7ffdba201e376221b",
+      "total_samples": 523,
+      "pilot_sha256": "4942d627e85d680b9d3cd953a0296b52be0f4d15df8a54056d9eae211e83bb85",
+      "pilot_samples": 512,
+      "pilot_start_index": 11,
+      "minimum_pilot_coherence": 0.8570382996654963
+    },
+    {
+      "role": "calibration",
+      "iq_sha256": "92781436ed287ae13a20cb98ded601b7a2c8d5278bf7bbe98fd5e2ad1fdecfe8",
+      "total_samples": 523,
+      "pilot_sha256": "6a83e88f299b5fd59b14935ad1a45bc157f95e18f27eca2511320f89d404ba52",
+      "pilot_samples": 512,
+      "pilot_start_index": 11,
+      "minimum_pilot_coherence": 0.9939060484257823
+    },
+    {
+      "role": "calibration",
+      "iq_sha256": "3b404531808802bc185daa6ad0ec5f62176d7b927afc9e46430275430a29fe88",
+      "total_samples": 523,
+      "pilot_sha256": "bfdf7a959897c84c623ef64ffd63049a4ca9c7ea17ccc5f623812124a101a6af",
+      "pilot_samples": 512,
+      "pilot_start_index": 11,
+      "minimum_pilot_coherence": 0.9937800526839629
+    },
+    {
+      "role": "independent_probe",
+      "iq_sha256": "3ff82772b08808947575c5685ccafe53e0ca8406cf3bdfccd8046466dbf2f460",
+      "total_samples": 523,
+      "pilot_sha256": "3731ea80c390d79eaa829a6d17d7ff428c28a6fe066cc8e6121a3f2ca94f385f",
+      "pilot_samples": 512,
+      "pilot_start_index": 11,
+      "minimum_pilot_coherence": 0.9943558506501226
+    },
+    {
+      "role": "test",
+      "iq_sha256": "fb3839d3ea8aaf451d9b88dfbfdf919d35b1190adeac9b4f7af49e472004a4e5",
+      "total_samples": 768
+    }
+  ],
+  "target": {
+    "usable_as_calibrated_result": true,
+    "uncalibrated_angle_deg": -35.25,
+    "calibrated_angle_deg": -34.5
+  }
+}

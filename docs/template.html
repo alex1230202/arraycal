@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArrayCal Lab · 阵列校准与测角</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1820;--panel:#17252f;--muted:#b2c4ca;--fg:#eff7f8;--edge:#34494f;--green:#8de7cd;--gold:#ffd08d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#23413f 0,transparent 42%),var(--bg);color:var(--fg);font:15px/1.65 system-ui,sans-serif}
+header,main,footer{width:min(1100px,calc(100% - 34px));margin:auto}header{display:flex;justify-content:space-between;gap:10px;padding:19px 0;border-bottom:1px solid var(--edge)}.tag{color:var(--green);font:700 13px ui-monospace,monospace;letter-spacing:.12em}small,.muted{color:var(--muted)}section{margin:26px 0}.intro{padding-top:10px}h1{font-size:clamp(33px,7vw,73px);line-height:1.08;margin:9px 0 14px;letter-spacing:-.048em}h2{margin:0;font-size:22px}p{margin:7px 0 12px}.cards{display:grid;gap:11px;grid-template-columns:repeat(3,minmax(0,1fr))}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:19px;min-width:0}.metric{display:block;color:var(--green);font:700 clamp(19px,4.8vw,44px)/1.28 ui-monospace,monospace;margin:5px 0}.controls{display:flex;gap:11px;flex-wrap:wrap;margin:11px 0}.controls select{font:inherit;background:#1d333c;color:var(--fg);border:1px solid #4c6368;border-radius:8px;padding:5px 7px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:7px 9px;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}th{font-size:13px;font-weight:500;color:var(--muted)}.bars{display:grid;gap:7px;margin:10px 0}.bar{background:#243943;height:21px;border-radius:4px;overflow:hidden}.bar span{display:block;height:100%;min-width:1px}.row{display:grid;grid-template-columns:134px 1fr 70px;gap:8px;align-items:center}.row b{text-align:right}svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font:12px ui-monospace,monospace}.legend{font-size:12px;display:flex;gap:12px;flex-wrap:wrap}.legend span{border-left:3px solid;padding-left:5px}footer{border-top:1px solid var(--edge);padding:14px 0 25px;color:var(--muted)}
+@media(max-width:600px){.panel{padding:12px}.row{grid-template-columns:100px 1fr 60px;font-size:12px}.cards small{font-size:11px}}
+</style></head><body><header><span class="tag">◈ ARRAYCAL LAB</span><small>8 CHANNELS　·　OFFLINE BENCHMARK</small></header>
+<main>
+<section class="intro"><div class="tag">NARROWBAND ARRAY / CALIBRATION / DOA</div><h1>阵列校准与测角</h1><p class="muted">同一批合成 IQ，用不同校准方法估计到达角。保留失败案例、逐试验明细，以及使用仿真真值的对照。</p></section>
+<section class="cards"><div class="panel"><small>留出阵列</small><strong class="metric" id="device">—</strong></div><div class="panel"><small>合成录波</small><strong class="metric" id="capture">—</strong></div><div class="panel"><small>当前多角度校准 RMSE</small><strong class="metric" id="rmse">—</strong></div></section>
+<section class="panel"><h2>同一批 IQ 的误差对照</h2>
+<div class="controls"><label>场景 <select id="scenario"><option value="single">单径</option><option value="coherent_echo">相干反射</option></select></label><label>算法 <select id="method"><option value="music">MUSIC</option><option value="mvdr">MVDR</option><option value="bartlett">Bartlett</option></select></label><label>信噪比 <select id="snr"></select></label></div>
+<div class="bars" id="bars"></div><div class="scroll"><table><thead><tr><th>校准</th><th>录波数</th><th>RMSE</th><th>P90 误差</th><th>误差大于 5°</th><th>相对未校准的平均绝对误差改善 95% 区间</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">按整台阵列做配对 bootstrap，避免把同一阵列的多条录波当独立设备。真值对照用仿真中的实际阵元位置与增益，部署时不可用。</p></section>
+<section class="panel" id="angles-panel" hidden><h2>只改校准角度，会怎样？</h2>
+<p class="muted" id="angles-intro"></p>
+<div class="controls"><label>校准片段 SNR <select id="angle-snr"></select></label></div>
+<div class="scroll"><table><thead><tr><th>校准安排</th><th>测角 RMSE</th><th>方向偏差均值</th><th>独立探针告警</th></tr></thead><tbody id="angle-rows"></tbody></table></div>
+<p class="muted">测角录波全部固定在 4 dB。共用同一批测试记录；标签偏差对照还共用同一批校准 IQ。独立探针是另一段已知 +33° 的校准检查录波，不参与拟合。</p></section>
+<section class="panel"><h2>固定个例：角度谱</h2><p class="muted" id="example"></p><div class="legend" id="legend"></div><svg id="plot" viewBox="0 0 760 250" role="img" aria-label="固定用例的 MUSIC 角度谱"></svg></section>
+<section class="panel"><h2>什么时候会失败</h2><p class="muted">阵列校准只能修正这里建模的静态误差。相干反射会把主径与反射混成一个空间模式，单源 MUSIC 即使知道真实阵列，也可能选错。实验不涉及跟踪移动目标、实物标定或多通道硬件采样。</p></section>
+</main><footer>ARRAYCAL LAB　·　合成复数基带　·　证据和复跑入口随源码交付</footer>
+<script id="bench" type="application/json">%%DATA%%</script>
+<script>
+const d=JSON.parse(document.getElementById('bench').textContent);
+const $=id=>document.getElementById(id);
+const labels={uncalibrated:'未校准',single_beacon:'单角度增益校准',multi_beacon:'三角度联合校准',oracle:'已知阵列真值'};
+const colors={uncalibrated:'#ffab8c',single_beacon:'#ffd08d',multi_beacon:'#8de7cd',oracle:'#abc4ff'};
+const keys=Object.keys(labels);
+$('device').textContent=d.devices;$('capture').textContent=d.captures.toLocaleString();
+const snrs=[...new Set(d.summary.map(r=>r.snr))];
+$('snr').replaceChildren(...snrs.map(n=>new Option(n+' dB',n)));$('snr').value=4;
+const deg=x=>x.toFixed(2)+'°';
+function render(){
+ const r=d.summary.filter(k=>k.scenario===$('scenario').value&&k.algorithm===$('method').value&&k.snr===Number($('snr').value));
+ const sorted=keys.map(m=>r.find(k=>k.method===m));
+ const max=Math.max(...sorted.map(k=>k.rmse),1e-6);
+ $('rmse').textContent=deg(sorted[2].rmse);
+ $('bars').replaceChildren(...sorted.map(k=>{
+  const row=document.createElement('div');row.className='row';const l=document.createElement('span');l.textContent=labels[k.method];row.append(l);
+  const bar=document.createElement('div');bar.className='bar';const s=document.createElement('span');s.style.width=(100*k.rmse/max)+'%';s.style.background=colors[k.method];bar.append(s);row.append(bar);
+  const b=document.createElement('b');b.textContent=deg(k.rmse);row.append(b);return row;
+ }));
+ $('rows').replaceChildren(...sorted.map(k=>{
+   const row=document.createElement('tr');const ci=k.mean_paired_improvement_ci95;
+   for(const x of [labels[k.method],k.n,deg(k.rmse),deg(k.p90),(100*k.failure_rate).toFixed(1)+'%',k.method==='uncalibrated'?'—':deg(ci[0])+' 至 '+deg(ci[1])]){
+    const c=document.createElement('td');c.textContent=x;row.append(c);
+   }return row;
+ }));
+}
+for(const id of ['scenario','method','snr'])$(id).onchange=render;
+render();
+if(d.angles){
+ const a=d.angles;
+ const names={wide:'±58°，正确标签',medium:'±25°，正确标签',narrow:'±17°，正确标签',shift1:'三个标签全加 1°',shift2:'三个标签全加 2°',outer2:'只给右侧标签加 2°'};
+ $('angles-panel').hidden=false;
+ $('angles-intro').textContent=a.unique_targets+' 条相同的测试 IQ · '+a.evaluations+' 次配对估计 · 探针告警阈值 '+a.probe_threshold_deg+'° 残差';
+ $('angle-snr').replaceChildren(...[...new Set(a.summary.map(x=>x.cal_snr_db))].sort((x,y)=>x-y).map(x=>new Option(x+' dB',x)));
+ $('angle-snr').value=19;
+ function angles(){
+  const rows=a.summary.filter(r=>r.cal_snr_db===Number($('angle-snr').value));
+  $('angle-rows').replaceChildren(...rows.map(r=>{
+   const row=document.createElement('tr');
+   for(const v of [names[r.plan],deg(r.rmse_deg),deg(r.signed_bias_deg),r.probe_warning_count+'/'+a.devices]){
+    const c=document.createElement('td');c.textContent=v;row.append(c);
+   }return row;
+  }));
+ }
+ $('angle-snr').onchange=angles;angles();
+}
+const e=d.example;
+$('example').textContent='留出组固定录波，MUSIC，'+e.snr_db+' dB；虚线表示真值 '+deg(e.target_deg)+'。每条谱线独立归一化。';
+for(const m of keys){const el=document.createElement('span');el.textContent=labels[m];el.style.borderColor=colors[m];$('legend').append(el);}
+const x=n=>43+(n+75)*684/150,y=n=>22-4*Math.max(-47,Math.min(n,0));
+let s='';
+for(const n of [-40,-30,-20,-10,0])s+='<path d="M43 '+y(n)+'H727" stroke="#34494f"/><text x="7" y="'+(y(n)+4)+'">'+n+'</text>';
+for(const n of [-75,-50,-25,0,25,50,75])s+='<text x="'+x(n)+'" y="233" text-anchor="middle">'+n+'°</text>';
+for(const m of keys)s+='<polyline points="'+e.grid.map((n,i)=>x(n).toFixed(2)+','+y(e.spectra[m][i]).toFixed(2)).join(' ')+'" fill="none" stroke="'+colors[m]+'" stroke-width="2"/>';
+s+='<path d="M'+x(e.target_deg)+' 20V212" stroke="#eaf2f4" stroke-dasharray="4 5"/>';
+$('plot').innerHTML=s;
+</script>
+</body></html>

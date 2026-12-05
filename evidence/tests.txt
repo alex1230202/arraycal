@@ -1,0 +1,20 @@
+test_beacon_complex_ambiguity (test_core.Core.test_beacon_complex_ambiguity) ... ok
+test_covariance_known_sign_and_estimators (test_core.Core.test_covariance_known_sign_and_estimators) ... ok
+test_geometry_and_complex_calibration_exact (test_core.Core.test_geometry_and_complex_calibration_exact) ... ok
+test_manifold_against_analytical_quadrature (test_core.Core.test_manifold_against_analytical_quadrature) ... ok
+test_phase_wrap_constant_intercept (test_core.Core.test_phase_wrap_constant_intercept) ... ok
+test_reference_and_geometry_validation (test_core.Core.test_reference_and_geometry_validation) ... ok
+test_reproducible_rng_and_distinct_stream (test_core.Core.test_reproducible_rng_and_distinct_stream) ... ok
+test_two_independent_sources (test_core.Core.test_two_independent_sources) ... ok
+test_pairing_covers_all_modes_and_reported_accuracy (test_evidence.Evidence.test_pairing_covers_all_modes_and_reported_accuracy) ... ok
+test_saved_case_uses_only_calibration_iq_and_pilots (test_evidence.Evidence.test_saved_case_uses_only_calibration_iq_and_pilots) ... ok
+test_hold_observations_constant_across_18_settings (test_sensitivity.AngleExperiment.test_hold_observations_constant_across_18_settings) ... ok
+test_probe_detects_phase_disagreement (test_sensitivity.AngleExperiment.test_probe_detects_phase_disagreement) ... ok
+test_released_angle_metrics_and_small_replay (test_sensitivity.AngleExperiment.test_released_angle_metrics_and_small_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.526s
+
+OK
+PASS report interactions at 390 px
+PASS report interactions at 1280 px
